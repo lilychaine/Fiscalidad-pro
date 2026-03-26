@@ -1,0 +1,971 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fiscalidad Pro · Entrenador Intensivo</title>
+<style>
+:root{
+  --bg:#0b1020;
+  --panel:#111936;
+  --panel-2:#162246;
+  --muted:#98a2b3;
+  --text:#eef2ff;
+  --soft:#dbe4ff;
+  --line:#24345f;
+  --accent:#63a4ff;
+  --accent-2:#7c5cff;
+  --ok:#19c37d;
+  --bad:#ff6b6b;
+  --warn:#f6c453;
+  --chip:#1a274e;
+  --shadow:0 10px 30px rgba(0,0,0,.25);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(99,164,255,.14), transparent 24%),
+    radial-gradient(circle at top left, rgba(124,92,255,.16), transparent 22%),
+    linear-gradient(180deg, #09101f, #0b1020 40%, #0d1326);
+  color:var(--text);
+}
+button,input,select{font:inherit}
+.app{
+  max-width:1100px;
+  margin:0 auto;
+  padding:20px;
+}
+.topbar{
+  display:flex; gap:12px; align-items:center; justify-content:space-between;
+  margin-bottom:18px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex; align-items:center; gap:12px;
+}
+.logo{
+  width:44px;height:44px;border-radius:14px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:var(--shadow);
+}
+.h1{font-size:1.35rem;font-weight:800;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:.92rem}
+.grid{
+  display:grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap:18px;
+}
+@media (max-width:980px){ .grid{grid-template-columns:1fr} }
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.hero{padding:24px}
+.hero h2{margin:0 0 10px 0; font-size:1.9rem; line-height:1.08}
+.hero p{margin:0; color:var(--soft); opacity:.95}
+.menu{
+  display:grid; gap:14px; margin-top:22px;
+}
+.mode{
+  padding:18px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(99,164,255,.08), rgba(124,92,255,.05));
+  cursor:pointer;
+  transition:.18s transform ease,.18s border-color ease,.18s background ease;
+}
+.mode:hover{transform:translateY(-1px); border-color:#3d5593}
+.mode strong{display:block; font-size:1.08rem; margin-bottom:4px}
+.mode span{color:var(--muted)}
+.panel{padding:18px}
+.statgrid{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:12px;
+}
+.stat{
+  padding:14px; border:1px solid var(--line); border-radius:15px; background:var(--panel);
+}
+.stat b{display:block; font-size:1.25rem; margin-bottom:4px}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.chip{
+  padding:8px 10px; border-radius:999px; background:var(--chip); color:#d7e3ff;
+  border:1px solid #294071; font-size:.86rem;
+}
+.toolbar{
+  display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;
+}
+.btn{
+  border:none; cursor:pointer; border-radius:14px; padding:12px 16px; font-weight:700;
+  transition:.15s transform ease,.15s opacity ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:white}
+.btn-secondary{background:#1a274c; color:white; border:1px solid #2f477c}
+.btn-ghost{background:transparent; color:#dce6ff; border:1px solid #30436f}
+.hidden{display:none !important}
+.exam{
+  padding:20px;
+}
+.examhead{
+  display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.meta{
+  display:flex; gap:8px; flex-wrap:wrap;
+}
+.pill{
+  padding:7px 10px; border-radius:999px; border:1px solid #314873; background:#111c3a; color:#d9e4ff; font-size:.84rem;
+}
+.progresswrap{
+  display:flex; align-items:center; gap:12px; margin:8px 0 16px;
+}
+.progress{
+  flex:1; height:12px; background:#0f1730; border:1px solid var(--line); border-radius:999px; overflow:hidden;
+}
+.progress > span{
+  display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); width:0%;
+}
+.qbox{
+  border:1px solid var(--line); border-radius:18px; background:linear-gradient(180deg,#111936,#0f1730);
+  padding:20px;
+}
+.stem{
+  font-size:1.15rem; line-height:1.45; margin:0 0 16px 0;
+}
+.options{
+  display:grid; gap:12px;
+}
+.option{
+  width:100%; text-align:left;
+  padding:16px 16px 16px 18px;
+  border-radius:16px; border:1px solid #32456f; background:#132042; color:var(--text);
+  cursor:pointer; font-weight:600;
+}
+.option:hover{border-color:#5d7abd; background:#162850}
+.option.correct{background:rgba(25,195,125,.12); border-color:rgba(25,195,125,.8)}
+.option.incorrect{background:rgba(255,107,107,.12); border-color:rgba(255,107,107,.85)}
+.feedback{
+  margin-top:16px;
+  padding:16px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,#0d1733,#101b37);
+}
+.feedback h3{margin:0 0 8px 0; font-size:1.05rem}
+.feedback p{margin:8px 0; line-height:1.45}
+.feedback .ref{
+  display:inline-block; margin-top:6px; padding:8px 10px; border-radius:12px; background:#182650; border:1px solid #32508e; color:#dbe6ff; font-weight:700;
+}
+.scorebar{
+  display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;
+}
+.scorecard{
+  flex:1; min-width:150px; padding:14px; border-radius:15px; border:1px solid var(--line); background:#111936;
+}
+.scorecard b{display:block; font-size:1.35rem}
+.result{
+  padding:24px;
+}
+.result h2{margin:0 0 8px 0}
+.result p{color:var(--soft)}
+.resultgrid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:18px 0;
+}
+@media(max-width:760px){.resultgrid{grid-template-columns:repeat(2,1fr)}}
+.tag{font-size:.82rem; color:var(--muted)}
+footer.note{margin-top:14px; color:var(--muted); font-size:.88rem}
+.small{font-size:.88rem;color:var(--muted)}
+.review-list{
+  display:grid; gap:12px; margin-top:14px;
+}
+.review-item{
+  border:1px solid var(--line); border-radius:16px; background:#101936; padding:14px;
+}
+select{
+  background:#0f1730; color:var(--text); border:1px solid #30436f; border-radius:12px; padding:10px 12px;
+}
+label{font-weight:700; font-size:.92rem}
+.header-actions{display:flex;gap:10px;flex-wrap:wrap}
+.empty{
+  padding:22px; border:1px dashed #38538c; border-radius:16px; color:#dce6ff; background:#0e1731;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <div class="h1">Fiscalidad Pro · Entrenador intensivo</div>
+        <div class="sub">Banco mixto y aleatorio construido a partir de los tres PDFs cargados</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-ghost" id="btnHomeTop">Menú</button>
+      <button class="btn btn-secondary" id="btnExitTop">Salir</button>
+    </div>
+  </div>
+
+  <div id="homeView" class="grid">
+    <section class="card hero">
+      <h2>Entrena como examen real, corrige fallos y vuelve sobre tus errores.</h2>
+      <p>Contenido mixto de IVA, ISD, introducción tributaria y tributación local, con supuestos y referencias normativas integradas en cada feedback.</p>
+
+      <div class="menu">
+        <button class="mode" id="modeExam">
+          <strong>Simulacro de test</strong>
+          <span>50 preguntas mixtas, aleatorias y sin repetición en la sesión.</span>
+        </button>
+        <button class="mode" id="modeGuided">
+          <strong>Repaso guiado</strong>
+          <span>30 preguntas con foco pedagógico y feedback profundo tras cada respuesta.</span>
+        </button>
+        <button class="mode" id="modeErrors">
+          <strong>Repaso de errores</strong>
+          <span>Reestudia solo las preguntas falladas guardadas en localStorage.</span>
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <div>
+          <label for="subjectFilter">Ámbito de estudio</label><br>
+          <select id="subjectFilter">
+            <option value="MIXTO">Mixto de los 3 PDFs</option>
+            <option value="CASOS_NICOLAS">Casos prácticos Nicolás</option>
+            <option value="APUNTES_ISD">Apuntes ISD</option>
+            <option value="TRIBUTOS_FISCAL">Apuntes examen parcial tributos-fiscal</option>
+          </select>
+        </div>
+      </div>
+      <footer class="note">La sesión evita repeticiones internas. Los errores quedan guardados para repasarlos después.</footer>
+    </section>
+
+    <aside class="card panel">
+      <h3 style="margin-top:0">Resumen del banco</h3>
+      <div class="statgrid">
+        <div class="stat"><b id="statTotal">0</b><span class="tag">preguntas totales</span></div>
+        <div class="stat"><b id="statErrors">0</b><span class="tag">errores guardados</span></div>
+        <div class="stat"><b id="statNicolas">0</b><span class="tag">Casos prácticos Nicolás</span></div>
+        <div class="stat"><b id="statIsd">0</b><span class="tag">Apuntes ISD</span></div>
+      </div>
+      <div class="stat" style="margin-top:12px">
+        <b id="statTributos">0</b><span class="tag">Apuntes examen parcial tributos-fiscal</span>
+      </div>
+      <div class="chips" id="homeChips"></div>
+      <div class="small" style="margin-top:12px">
+        Materias presentes: hecho imponible del IVA, no sujeción, exenciones, devengo, base imponible, deducción, tipos de gravamen, principios constitucionales, estructura del tributo, tasas, contribuciones especiales, recargos y prescripción, ISD mortis causa, donaciones, seguros de vida, base imponible, ajuar, reducciones, plazos y renuncia.
+      </div>
+    </aside>
+  </div>
+
+  <section id="examView" class="card exam hidden"></section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const STORAGE_ERRORS = "fiscalidad_pro_errors_v2";
+  const STORAGE_STATS = "fiscalidad_pro_stats_v2";
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  }
+
+  function uniqueById(arr){
+    const seen = new Set();
+    return arr.filter(q => {
+      if(seen.has(q.id)) return false;
+      seen.add(q.id);
+      return true;
+    });
+  }
+
+  function getErrorsStore(){
+    try{
+      const raw = JSON.parse(localStorage.getItem(STORAGE_ERRORS) || "[]");
+      return Array.isArray(raw) ? raw : [];
+    }catch(e){ return []; }
+  }
+
+  function setErrorsStore(ids){
+    localStorage.setItem(STORAGE_ERRORS, JSON.stringify(Array.from(new Set(ids))));
+    refreshHomeStats();
+  }
+
+  function addError(id){
+    const ids = getErrorsStore();
+    if(!ids.includes(id)) ids.push(id);
+    setErrorsStore(ids);
+  }
+
+  function removeError(id){
+    const ids = getErrorsStore().filter(x => x !== id);
+    setErrorsStore(ids);
+  }
+
+  function getStatsStore(){
+    try{
+      return JSON.parse(localStorage.getItem(STORAGE_STATS) || '{"sessions":0,"questions":0,"correct":0,"wrong":0}');
+    }catch(e){
+      return {sessions:0, questions:0, correct:0, wrong:0};
+    }
+  }
+
+  function setStatsStore(obj){
+    localStorage.setItem(STORAGE_STATS, JSON.stringify(obj));
+  }
+
+  function updateGlobalStats(delta){
+    const s = getStatsStore();
+    s.sessions += delta.sessions || 0;
+    s.questions += delta.questions || 0;
+    s.correct += delta.correct || 0;
+    s.wrong += delta.wrong || 0;
+    setStatsStore(s);
+  }
+
+  function buildQuestion(id, subject, topic, difficulty, stem, options, answer, correctComment, wrongComment, reference){
+    return {id, subject, topic, difficulty, stem, options, answer, correctComment, wrongComment, reference};
+  }
+
+  function generateNicolasBank(){
+    const bank = [];
+
+    const imponibleCases = [
+      {code:"N-HI-1", stem:"La empresa Salta la Tecla, S.A., dedicada a lubricantes, vende una carretilla elevadora contabilizada en su inmovilizado por 600 €. ¿Cómo se califica la operación a efectos del IVA?", ok:"Está sujeta al IVA porque la transmisión de elementos del inmovilizado por un empresario también integra el hecho imponible.", ref:"LIVA art. 4.2.b)"},
+      {code:"N-HI-2", stem:"Antonio, funcionario del Ayuntamiento de Valencia, vende una vivienda de su propiedad para comprar otra mayor para su familia. ¿Tributa esta venta por IVA?", ok:"No. La venta la realiza un particular fuera del ámbito empresarial o profesional, por lo que no queda sujeta al IVA.", ref:"LIVA art. 4"},
+      {code:"N-HI-3", stem:"Alejandra, jubilada, arrienda un local comercial a una franquicia de restauración y cobra 900 € al mes. ¿Queda sujeta la operación al IVA?", ok:"Sí. El arrendamiento de local por quien explota un bien para obtener rendimientos continuados tiene condición de empresario o profesional a efectos del impuesto.", ref:"LIVA art. 5.1.c)"}
+    ];
+    imponibleCases.forEach((c, i) => {
+      bank.push(buildQuestion(
+        c.code+"-A", "CASOS_NICOLAS", "Hecho imponible IVA", "alta",
+        c.stem,
+        [
+          "Sí, está sujeta al IVA.",
+          "No, nunca puede quedar sujeta al IVA.",
+          "Solo quedaría sujeta si existe factura con IVA emitida el mismo día.",
+          "Solo quedaría sujeta si el adquirente es empresario."
+        ],
+        i===1 ? 1 : 0,
+        c.ok,
+        "La trampa suele estar en confundir la condición del transmitente o en pensar que la factura, el cobro o la cualidad del adquirente crean por sí solos la sujeción. El análisis correcto parte del hecho imponible y de la condición empresarial o profesional del transmitente.",
+        c.ref
+      ));
+      bank.push(buildQuestion(
+        c.code+"-B", "CASOS_NICOLAS", "Hecho imponible IVA", "alta",
+        "Señala la afirmación técnicamente correcta sobre este supuesto: " + c.stem,
+        [
+          "La operación depende solo de si el precio supera 3.000 €.",
+          "La sujeción al IVA se decide por el hecho imponible y la condición del sujeto que realiza la operación.",
+          "Toda venta de inmueble queda automáticamente sujeta al IVA.",
+          "Toda transmisión realizada por un jubilado está no sujeta."
+        ],
+        1,
+        "La sujeción se analiza desde la existencia de una entrega o prestación realizada por empresario o profesional en el ejercicio de su actividad.",
+        "Las demás opciones introducen criterios falsos: umbral de precio, automatismo por el tipo de bien o exclusión total por jubilación.",
+        c.ref
+      ));
+      bank.push(buildQuestion(
+        c.code+"-C", "CASOS_NICOLAS", "Hecho imponible IVA", "alta",
+        "En el supuesto siguiente, el error más frecuente sería: " + c.stem,
+        [
+          "Atender primero al hecho imponible y después a la norma aplicable.",
+          "Confundir una operación de un particular con una operación empresarial o profesional, o viceversa.",
+          "Verificar la naturaleza del bien transmitido.",
+          "Comprobar si la renta es periódica."
+        ],
+        1,
+        "Ese es el fallo clásico en IVA: confundir una transmisión privada con una operación realizada en el ámbito empresarial o profesional.",
+        "Las otras opciones son comprobaciones útiles y no constituyen el error conceptual principal.",
+        c.ref
+      ));
+    });
+
+    const exenciones = [
+      {
+        code:"N-EX-1",
+        stem:"Playas de Sanlúcar, S.A. fabrica aparatos de ortodoncia y los vende a una clínica dental; después la clínica los repercute a sus pacientes. ¿Qué tratamiento procede?",
+        answer:0,
+        ok:"Las dos actividades quedan exentas conforme al supuesto tratado en el material: fabricación y entrega de aparatos de ortodoncia a la clínica y posterior entrega a pacientes.",
+        ref:"LIVA art. 20.Uno.5º"
+      },
+      {
+        code:"N-EX-2",
+        stem:"Un instituto contrata a una empresa externa para impartir servicios deportivos extraescolares porque ni el centro ni la asociación de padres pueden hacerlo. ¿Opera la exención educativa?",
+        answer:1,
+        ok:"No. En el material se subraya que la prestación está sujeta al IVA y no encaja en la exención contemplada.",
+        ref:"LIVA art. 20.Uno.9º.a)"
+      }
+    ];
+    exenciones.forEach((c) => {
+      bank.push(buildQuestion(
+        c.code+"-A", "CASOS_NICOLAS", "Exenciones IVA", "alta",
+        c.stem,
+        [
+          "La operación queda exenta del IVA.",
+          "La operación está sujeta y no exenta.",
+          "La operación está no sujeta por tratarse de un servicio educativo.",
+          "La operación solo tributa si existe ánimo de lucro declarado."
+        ],
+        c.answer,
+        c.ok,
+        "La trampa consiste en mezclar no sujeción y exención o en extender indebidamente la exención educativa o sanitaria a terceros que no cumplen los requisitos del precepto.",
+        c.ref
+      ));
+      bank.push(buildQuestion(
+        c.code+"-B", "CASOS_NICOLAS", "Exenciones IVA", "alta",
+        "¿Qué afirmación es correcta respecto de este caso? " + c.stem,
+        [
+          "Exención y no sujeción son equivalentes.",
+          "Una operación sujeta puede, además, estar exenta; por eso primero se comprueba la sujeción y después la posible exención.",
+          "Si hay factura, nunca puede haber exención.",
+          "Toda actividad sanitaria de una sociedad mercantil queda gravada al 21%."
+        ],
+        1,
+        "Primero se analiza la sujeción. Solo después se verifica si la ley reconoce una exención específica.",
+        "Las demás respuestas confunden categorías o generalizan sin apoyo legal.",
+        c.ref
+      ));
+    });
+
+    const devengos = [
+      {
+        code:"N-DE-1",
+        stem:"Milenio S.A. compra una máquina a Sico S.A.: contrato el 2 de noviembre, entrega el 2 de diciembre, factura el 15 de diciembre y pago el 15 de enero siguiente. ¿Cuándo se produce el devengo?",
+        opts:["2 de diciembre","15 de diciembre","15 de enero","2 de noviembre"],
+        ans:0,
+        ok:"En entregas de bienes, el devengo se produce cuando los bienes se ponen a disposición del adquirente, que aquí coincide con la entrega el 2 de diciembre.",
+        ref:"LIVA art. 75.Uno.1º"
+      },
+      {
+        code:"N-DE-2",
+        stem:"Promociones Inmobiliarias, S.A. vende un piso: contrato el 5 de julio con anticipo de 12.000 €, segundo anticipo el 5 de octubre, entrega de llaves el 7 de enero del año siguiente y resto aplazado. ¿Qué fechas de devengo hay?",
+        opts:["Solo 7 de enero","5 de julio, 5 de octubre y 7 de enero","5 de octubre y 7 de enero","5 de julio y 7 de enero"],
+        ans:1,
+        ok:"Los anticipos devengan en la fecha de cobro por las cuantías percibidas y la parte restante devenga con la entrega del inmueble.",
+        ref:"LIVA art. 75.Uno.1º y 75.Dos"
+      },
+      {
+        code:"N-DE-3",
+        stem:"Una empresa vende aparatos eléctricos por 50.000 €. La mercancía se pone a disposición del adquirente el 5 de julio, este la retira el 10 de octubre y el pago se hace el 5 de octubre. ¿Fecha de devengo?",
+        opts:["5 de octubre","10 de octubre","5 de julio","Cuando se emite factura"],
+        ans:2,
+        ok:"El devengo se produce cuando la mercancía se pone a disposición del comprador, no cuando la recoge materialmente ni cuando paga.",
+        ref:"LIVA art. 75.Uno.1º"
+      }
+    ];
+    devengos.forEach(c => {
+      bank.push(buildQuestion(c.code+"-A","CASOS_NICOLAS","Devengo IVA","alta",c.stem,c.opts,c.ans,c.ok,"El error típico es fijar el devengo por la factura o por el cobro, olvidando la puesta a disposición o el régimen específico de anticipos.",c.ref));
+      bank.push(buildQuestion(c.code+"-B","CASOS_NICOLAS","Devengo IVA","alta","¿Qué criterio jurídico decide el devengo en este supuesto? " + c.stem,[
+        "La fecha de la factura",
+        "La fecha del pago salvo pacto en contrario",
+        "La puesta a disposición del bien o, en su caso, el cobro anticipado",
+        "La fecha que pacten libremente las partes"
+      ],2,"Ese es el criterio decisivo en los supuestos del material.","Las otras respuestas simplifican de forma incorrecta el régimen del devengo.",c.ref));
+      bank.push(buildQuestion(c.code+"-C","CASOS_NICOLAS","Devengo IVA","alta","En el caso siguiente, ¿qué opción debe descartarse primero por ser técnicamente incorrecta? " + c.stem,[
+        "Que la factura pueda ser posterior al devengo",
+        "Que el cobro anticipado pueda generar devengo parcial",
+        "Que la fecha del pago sea siempre la fecha de devengo",
+        "Que la entrega del bien sea relevante"
+      ],2,"La fecha del pago no es siempre la fecha de devengo; solo opera así en supuestos específicos como anticipos.","Las demás sí pueden ser correctas según el supuesto concreto.",c.ref));
+    });
+
+    const baseCase = {
+      stem:"Muebles de Santander, S.A. realiza una instalación de calefacción con materiales por 6.000 €, mano de obra por 3.000 € y descuento por pronto pago de 900 €. ¿Base imponible del IVA?",
+      correct:"8.100 €",
+      ref:"LIVA art. 78.Uno y 78.Tres.2º"
+    };
+    [
+      ["8.100 €","9.000 €","9.900 €","7.200 €",0],
+      ["La base se calcula restando el descuento al importe conjunto de materiales y mano de obra.","La base imponible se determina por la contraprestación total, minorada por descuentos que no constituyen contraprestación.", "La trampa es sumar todos los conceptos sin depurar el descuento o restar importes improcedentes."],
+      ["En este caso, el descuento por pronto pago comunicado al cliente forma parte de la reducción de la base imponible.","Sí, por eso la base baja de 9.000 € a 8.100 €.", "El error consiste en pensar que el descuento solo afecta al pago y no a la base."]
+    ].forEach((x, idx) => {
+      if(idx===0){
+        bank.push(buildQuestion("N-BI-1-A","CASOS_NICOLAS","Base imponible IVA","alta",baseCase.stem,x.slice(0,4),x[4],"La base imponible correcta es 8.100 €: 6.000 + 3.000 - 900.", "La trampa más habitual es olvidar la minoración por descuento o calcular la base desde el total sin depurar conceptos.", baseCase.ref));
+      }
+    });
+    bank.push(buildQuestion("N-BI-1-B","CASOS_NICOLAS","Base imponible IVA","alta","¿Qué operación matemática refleja correctamente la base imponible del caso de la instalación de calefacción?",["6.000 + 3.000 - 900","6.000 + 3.000 + 900","8.100 + 900","9.000 - 1.800"],0,"La base se obtiene por la contraprestación total menos el descuento aplicable.","Las demás fórmulas incorporan mal el descuento o duplican importes.",baseCase.ref));
+    bank.push(buildQuestion("N-BI-1-C","CASOS_NICOLAS","Base imponible IVA","alta","En el supuesto de la instalación de calefacción, ¿qué concepto reduce la base imponible?",["La mano de obra","El descuento por pronto pago de 900 €","Los materiales","La fecha del pago"],1,"El descuento reduce la contraprestación exigible y, con ello, la base imponible.","La fecha de pago no reduce la base y materiales/mano de obra forman parte de ella.",baseCase.ref));
+
+    const tipos = [
+      {code:"N-TG-1", stem:"Venta de agua para riego.", ans:1, ok:"Aplica el tipo reducido del 10%.", ref:"LIVA art. 91.Uno.4º", opts:["4%","10%","21%","Exento"]},
+      {code:"N-TG-2", stem:"Servicio de reparación de sillas de ruedas.", ans:0, ok:"Aplica el tipo superreducido del 4% según el material.", ref:"LIVA art. 91.Dos.2.1º", opts:["4%","10%","21%","Exento"]},
+      {code:"N-TG-3", stem:"Entradas en galerías de arte.", ans:1, ok:"Aplica el tipo reducido del 10%.", ref:"LIVA art. 91.Uno.2.6º", opts:["4%","10%","21%","Exento"]},
+      {code:"N-TG-4", stem:"Venta de colchones.", ans:2, ok:"Aplica el tipo general del 21%.", ref:"LIVA art. 90", opts:["4%","10%","21%","Exento"]},
+      {code:"N-TG-5", stem:"Venta de un libro que contiene exclusivamente publicidad.", ans:2, ok:"No disfruta del tipo reducido del libro ordinario; tributa al 21%.", ref:"LIVA art. 90 y 91", opts:["4%","10%","21%","Exento"]}
+    ];
+    tipos.forEach(c => {
+      bank.push(buildQuestion(c.code+"-A","CASOS_NICOLAS","Tipos IVA","alta","Indica el tipo correcto: " + c.stem,c.opts,c.ans,c.ok,"La trampa suele ser extender reducidos o superreducidos a supuestos que no cumplen exactamente la descripción legal.",c.ref));
+      bank.push(buildQuestion(c.code+"-B","CASOS_NICOLAS","Tipos IVA","alta","¿Qué opción debe marcarse en examen si aparece este supuesto? " + c.stem,c.opts,c.ans,c.ok,"Las demás opciones responden a tipos que corresponden a otras categorías de bienes o servicios.",c.ref));
+    });
+
+    const deduccion = [
+      {code:"N-DEDU-1", stem:"La sociedad paga alimentos y bebidas por 200 € en la inauguración de sus nuevas instalaciones. ¿IVA deducible?", ans:1, ok:"No es deducible al tratarse de atenciones a clientes o gastos asimilados excluidos por la norma del material.", ref:"LIVA art. 96.Uno.3º", opts:["Sí, íntegramente deducible","No es deducible","Solo al 50%","Solo si supera 300 €"]},
+      {code:"N-DEDU-2", stem:"Un promotor paga una tasa municipal de 2.300 € por licencia de obras. ¿La operación municipal queda sujeta al IVA?", ans:1, ok:"No. En el material figura como supuesto no sujeto al IVA por actuación administrativa en ese ámbito.", ref:"LIVA art. 7.8.A)", opts:["Sí, al 21%","No está sujeta al IVA","Sí, pero exenta","Solo si se paga dentro del mismo mes"]},
+      {code:"N-DEDU-3", stem:"Un economista compra un ordenador portátil que usa tanto en su actividad profesional como en actividades privadas. ¿Es deducible el IVA soportado según el material?", ans:1, ok:"No, porque el material lo trata como bien de utilización mixta sin afectación deducible en los términos exigidos.", ref:"LIVA art. 95.Uno y 95.Dos.2ª", opts:["Sí, totalmente","No es deducible","Sí, siempre al 50%","Sí, si conserva factura durante 4 años"]},
+      {code:"N-DEDU-4", stem:"Un ayuntamiento presta servicio de almacenaje en locales propios a una empresa y exige un precio público de 400 €. ¿Tratamiento IVA?", ans:0, ok:"Sí está sujeto al IVA en el supuesto del material.", ref:"LIVA art. 7.8.F).h)", opts:["Está sujeto al IVA","No está sujeto al IVA","Está exento","Es deducible para el ayuntamiento pero no para la empresa"]}
+    ];
+    deduccion.forEach(c => {
+      bank.push(buildQuestion(c.code+"-A","CASOS_NICOLAS","Deducción / no sujeción IVA","alta",c.stem,c.opts,c.ans,c.ok,"La trampa habitual es confundir deducibilidad del IVA soportado con sujeción de la operación o con gastos excluidos expresamente.",c.ref));
+      bank.push(buildQuestion(c.code+"-B","CASOS_NICOLAS","Deducción / no sujeción IVA","alta","¿Cuál es el fundamento técnico central en este caso? " + c.stem,[
+        "Basta la existencia de factura para deducir o sujetar la operación",
+        "Hay que acudir al precepto específico que limita la deducción o declara la no sujeción / sujeción",
+        "Toda operación municipal está no sujeta sin excepción",
+        "Todo gasto empresarial genera deducción plena"
+      ],1,"Ese es el método correcto: identificar el precepto especial aplicable al supuesto.","Las demás respuestas son absolutas y por eso erróneas.",c.ref));
+    });
+
+    return uniqueById(bank);
+  }
+
+  function generateISDBank(){
+    const bank = [];
+    const facts = [
+      {code:"I-1", topic:"Naturaleza ISD", stem:"En una herencia, ¿quién soporta el ISD por la adquisición gratuita del bien?", options:["El heredero o legatario","El causante fallecido","El notario autorizante","El Registro de la Propiedad"], answer:0, ok:"El adquirente a título lucrativo es quien tributa por ISD; el fallecido no liquida IRPF por esa ganancia patrimonial.", wrong:"La trampa está en atribuir el impuesto al causante o a intervinientes formales.", ref:"Ley 29/1987; naturaleza del ISD"},
+      {code:"I-2", topic:"Incompatibilidad IRPF", stem:"Si una persona recibe por herencia un piso y más tarde lo arrienda, ¿qué combinación fiscal refleja correctamente el material?", options:["ISD por adquirirlo y luego IRPF por los alquileres","Solo IRPF","Solo ISD para siempre","ITP por la adquisición y luego IVA por el alquiler"], answer:0, ok:"La adquisición lucrativa tributa por ISD y los rendimientos posteriores del alquiler en el IRPF del heredero.", wrong:"Se confunde la adquisición gratuita con las rentas futuras derivadas del bien.", ref:"Ley 29/1987; incompatibilidad con IRPF"},
+      {code:"I-3", topic:"Hecho imponible", stem:"¿Cuál de los siguientes actos se trata en los apuntes como adquisición lucrativa inter vivos sujeta al ISD?", options:["Condonación de deuda a un hijo","Compraventa onerosa de un vehículo","Pago de nómina por la empresa","Renta de alquiler mensual"], answer:0, ok:"La condonación de deuda integra una donación inter vivos sujeta al impuesto.", wrong:"Las demás operaciones no responden a una adquisición lucrativa inter vivos en el sentido del material.", ref:"ISD · adquisiciones lucrativas inter vivos"},
+      {code:"I-4", topic:"Presunción de donación", stem:"Un padre compra un bien a nombre de su hijo menor. Si no se prueba que el hijo tenía dinero propio, ¿qué solución recoge el apunte?", options:["Se presume donación y puede regularizarse por ISD","No hay tributación alguna","Tributa siempre solo por IVA","Solo se aplica IRPF al hijo"], answer:0, ok:"El apunte describe una presunción de donación. El hijo puede resultar sujeto pasivo por donación y solicitar devolución del ITP si procediera.", wrong:"La trampa es pensar que la compraventa agota el análisis y excluye la donación presunta.", ref:"ISD · presunciones de donación"},
+      {code:"I-5", topic:"Seguros de vida", stem:"En un seguro de vida para caso de muerte, si fallece el contratante y cobra un beneficiario distinto, ¿cómo se trata?", options:["Tributa como sucesión","Tributa como IVA","No tributa","Tributa como tasa"], answer:0, ok:"El material lo encuadra como percepción por seguro de vida integrada en sucesiones.", wrong:"Se trata de una adquisición lucrativa mortis causa o asimilada, no de un tributo indirecto sobre consumo.", ref:"ISD · seguros de vida"},
+      {code:"I-6", topic:"No sujeción", stem:"¿Cuál de estos supuestos aparece en los apuntes como no sujeto al ISD?", options:["Premios de juegos autorizados","Herencia de un inmueble","Donación de dinero","Condonación de deuda"], answer:0, ok:"Los premios de juegos autorizados se recogen como no sujetos al ISD.", wrong:"Las demás sí constituyen adquisiciones lucrativas sujetas.", ref:"ISD · supuestos no sujetos"},
+      {code:"I-7", topic:"Responsables subsidiarios", stem:"¿Qué entidad puede bloquear una cuenta hasta que se justifique la presentación o pago del impuesto de sucesiones?", options:["El banco","La comunidad de propietarios","La DGT","La Seguridad Social"], answer:0, ok:"Los bancos aparecen como responsables subsidiarios y exigen acreditar la situación tributaria antes de entregar fondos.", wrong:"Las otras entidades no aparecen con esa función en el material.", ref:"ISD · responsables subsidiarios"},
+      {code:"I-8", topic:"Competencia territorial", stem:"¿Dónde se liquida el impuesto de sucesiones según el apunte resumido?", options:["Donde el fallecido tenía su residencia habitual","Donde esté el inmueble de mayor valor","Donde viva el heredero mayoritario","Siempre en Madrid"], answer:0, ok:"El apunte indica la residencia habitual del causante como criterio de liquidación en sucesiones.", wrong:"La trampa es desplazar la competencia al domicilio del heredero o al lugar del bien principal.", ref:"ISD · competencia territorial"},
+      {code:"I-9", topic:"Plazo", stem:"¿Cuál es el plazo ordinario señalado en los apuntes para liquidar una herencia?", options:["6 meses desde el fallecimiento","1 mes desde el fallecimiento","4 años","20 días hábiles"], answer:0, ok:"El plazo ordinario de sucesiones reflejado en los apuntes es de 6 meses.", wrong:"No debe confundirse con el plazo de donaciones ni con el de prescripción.", ref:"ISD · plazo de presentación"},
+      {code:"I-10", topic:"Base imponible", stem:"Según los apuntes, la base imponible de la herencia se obtiene, en esencia, como:", options:["Herencia + bienes añadidos + seguros de vida + ajuar - deudas - gastos","Herencia - solo gastos notariales","Valor de mercado sin ajustes","Suma de rentas del heredero del último año"], answer:0, ok:"Esa es la estructura resumida del apunte para calcular la base imponible.", wrong:"Las demás respuestas omiten componentes esenciales o confunden la base del impuesto.", ref:"ISD · base imponible"},
+      {code:"I-11", topic:"Ajuar doméstico", stem:"¿Qué porcentaje del caudal relicto aparece en los apuntes como referencia para el ajuar doméstico?", options:["3%","10%","1%","21%"], answer:0, ok:"El apunte utiliza el 3% como referencia para el ajuar doméstico.", wrong:"La trampa suele ser mezclar el porcentaje con tipos de otros tributos.", ref:"ISD · ajuar doméstico"},
+      {code:"I-12", topic:"Bienes adicionables", stem:"Si el causante había transmitido bienes a familiares dentro del año anterior al fallecimiento, ¿qué advierte el apunte?", options:["Hacienda puede adicionarlos a la herencia en determinados supuestos","Nunca pueden revisarse","Se gravan por IVA","Se extinguen fiscalmente"], answer:0, ok:"Los apuntes incluyen supuestos de bienes adicionables a la base imponible.", wrong:"La idea central es que la herencia no se limita a lo declarado formalmente si concurren presunciones legales.", ref:"ISD · bienes adicionables"},
+      {code:"I-13", topic:"Reducciones", stem:"Tras calcular la cuota hereditaria individual, el esquema del apunte continúa con:", options:["Reducciones en base imponible, base liquidable, cuota, bonificaciones y total a pagar","Únicamente el ingreso bancario","Solo intereses de demora","IVA soportado deducible"], answer:0, ok:"Ese es el itinerario lógico de cuantificación recogido en el material.", wrong:"Las demás respuestas rompen la secuencia de liquidación del ISD.", ref:"ISD · esquema de liquidación"},
+      {code:"I-14", topic:"Renuncia", stem:"¿Qué sucede, según el apunte, en la renuncia pura y simple a la herencia?", options:["No tributa quien renuncia y tributan los demás llamados","Tributa quien renuncia por donación","Se pagan dos autoliquidaciones siempre","No tributa nadie"], answer:0, ok:"La renuncia pura y simple desplaza la tributación a quienes finalmente adquieren.", wrong:"La doble autoliquidación se reserva a otros supuestos, como la renuncia a favor de alguien.", ref:"ISD · renuncia a la herencia"},
+      {code:"I-15", topic:"Renuncia a favor", stem:"Si se renuncia a favor de una persona determinada, ¿qué solución recogen los apuntes?", options:["Dos autoliquidaciones: una por herencia y otra por donación","Solo una autoliquidación por sucesiones","Solo IVA","Ninguna, porque la renuncia extingue el impuesto"], answer:0, ok:"El material resume este supuesto como aceptación implícita seguida de transmisión lucrativa al beneficiario.", wrong:"La trampa es tratar la renuncia a favor como si fuera pura y simple.", ref:"ISD · renuncia a favor de alguien"},
+      {code:"I-16", topic:"Prescripción", stem:"¿Cuál es el plazo de prescripción indicado en los apuntes para el impuesto?", options:["4 años y 6 meses","4 meses","1 año","10 años"], answer:0, ok:"Los apuntes señalan 4 años y 6 meses en la práctica descrita.", wrong:"No debe confundirse con el plazo de autoliquidación ni con otros plazos generales.", ref:"ISD · prescripción"},
+      {code:"I-17", topic:"Donaciones", stem:"¿Cuándo se devenga el impuesto en donaciones según el apunte?", options:["El día de la escritura de donación, con aceptación del donatario","Al cabo de seis meses","Cuando Hacienda lo comprueba","Cuando se inscribe en el Registro siempre"], answer:0, ok:"Ese es el criterio resumido en el material para la perfección y devengo de la donación.", wrong:"La escritura y aceptación son elementos clave; las otras fechas no sustituyen ese momento.", ref:"ISD · devengo de donaciones"},
+      {code:"I-18", topic:"Plazo donaciones", stem:"¿Qué plazo de presentación se indica para una donación?", options:["1 mes","6 meses","20 días","4 años"], answer:0, ok:"El apunte lo fija en un mes.", wrong:"Se suele confundir con el plazo de sucesiones.", ref:"ISD · plazo de donaciones"}
+    ];
+
+    facts.forEach((f, idx) => {
+      bank.push(buildQuestion(f.code+"-A","APUNTES_ISD",f.topic,"alta",f.stem,f.options,f.answer,f.ok,f.wrong,f.ref));
+      bank.push(buildQuestion(f.code+"-B","APUNTES_ISD",f.topic,"alta","¿Cuál es la opción correcta según los apuntes de ISD? " + f.stem,f.options,f.answer,f.ok,"La trampa conceptual es la misma: identificar mal el hecho imponible, el sujeto pasivo o el momento/criterio de cuantificación.",f.ref));
+      bank.push(buildQuestion(f.code+"-C","APUNTES_ISD",f.topic,"alta","Marca la respuesta técnicamente válida en este contexto práctico: " + f.stem,f.options,f.answer,f.ok,"Las otras respuestas son distractores construidos para confundir con plazos, impuestos o sujetos ajenos al esquema del ISD.",f.ref));
+      if(idx < 12){
+        const altOptions = shuffle(f.options);
+        const correctText = f.options[f.answer];
+        const newAnswer = altOptions.indexOf(correctText);
+        bank.push(buildQuestion(f.code+"-D","APUNTES_ISD",f.topic,"alta","En examen, la clave jurídica de este supuesto sería: " + f.stem,altOptions,newAnswer,f.ok,"El error típico es responder por intuición sin reconstruir el esquema del ISD: hecho imponible, sujeto, base, reducción o plazo.",f.ref));
+      }
+    });
+
+    bank.push(buildQuestion("I-CALC-1","APUNTES_ISD","Cálculo base imponible","alta","Un causante en gananciales deja una vivienda ganancial de 100.000 € y saldo bancario ganancial de 100.000 €. ¿Qué parte integra inicialmente la herencia del fallecido según el ejemplo resumido del apunte, antes de otros ajustes?",["50.000 € de vivienda + 50.000 € de banco","200.000 € íntegros","Solo la vivienda","Nada, porque todo corresponde al cónyuge"],0,"Primero se disuelve la sociedad de gananciales: al cónyuge supérstite le corresponde su mitad, y la otra mitad integra la masa hereditaria inicial.","La trampa es olvidar la previa liquidación de gananciales.","ISD · disolución de gananciales"));
+    bank.push(buildQuestion("I-CALC-2","APUNTES_ISD","Ajuar doméstico","alta","Si el valor del caudal relicto que genera ajuar doméstico es 50.000 €, ¿qué cuantía de ajuar resultaría aplicando el porcentaje indicado en los apuntes?",["1.500 €","500 €","5.000 €","15.000 €"],0,"Aplicando el 3% al valor de 50.000 €, el ajuar asciende a 1.500 €.","La trampa es desplazar un decimal o confundir el porcentaje con otros tipos tributarios.","ISD · ajuar doméstico 3%"));
+    bank.push(buildQuestion("I-CALC-3","APUNTES_ISD","Bonificación","alta","En el ejemplo de los apuntes, si la cuota íntegra resultante es 12.487,54 € y existe una bonificación del 99%, ¿cuánto se paga finalmente?",["124,88 € aprox.","12.487,54 €","1.248,75 €","0 €"],0,"Con una bonificación del 99%, se abona el 1% restante de la cuota: unos 124,88 €.","La trampa está en confundir bonificación con reducción de base o en pensar que 99% equivale automáticamente a exención total.","ISD · bonificación 99%"));
+    bank.push(buildQuestion("I-CALC-4","APUNTES_ISD","Cronología práctica","alta","Si el fallecimiento se produce el 26/02/2026, ¿qué fecha final de plazo de presentación aparece en el ejemplo práctico de los apuntes?",["26/08/2026","26/03/2026","27/02/2030","20/02/2026"],0,"El ejemplo ilustra el plazo de 6 meses hasta el 26 de agosto de 2026.","La trampa es escoger la fecha de prescripción o una fecha de un plazo distinto.","ISD · plazo de sucesiones"));
+    return uniqueById(bank);
+  }
+
+  function generateTributosBank(){
+    const bank = [];
+    const facts = [
+      {code:"T-1", topic:"Concepto de tributo", stem:"Según la síntesis del material, el tributo se caracteriza como:", options:["Ingreso público de derecho público exigido por ley y vinculado a un presupuesto de hecho","Precio privado pactado libremente","Sanción administrativa","Ingresos mercantiles de la Administración"], answer:0, ok:"El tributo es un ingreso público coactivo de derecho público exigido por ley.", wrong:"Las otras categorías responden a figuras distintas: precios, sanciones o ingresos patrimoniales.", ref:"LGT art. 2"},
+      {code:"T-2", topic:"Principios constitucionales", stem:"¿Qué principio del art. 31.1 CE actúa como fundamento, medida y límite de la tributación según el material?", options:["Capacidad económica","Territorialidad","Oportunidad","Autonomía de la voluntad"], answer:0, ok:"La capacidad económica es el eje material del sistema tributario según la síntesis.", wrong:"Los demás no cumplen esa función estructural en el sistema constitucional descrito.", ref:"CE art. 31.1; LGT art. 3"},
+      {code:"T-3", topic:"Generalidad", stem:"El principio de generalidad significa que:", options:["Todos deben contribuir y las exenciones solo valen si están justificadas","Solo tributan los empresarios","Las exenciones son libres si convienen a la Administración","Cada ciudadano elige el impuesto que prefiere"], answer:0, ok:"La generalidad proscribe privilegios injustificados y exige cobertura legal para las exenciones.", wrong:"Las demás opciones contradicen directamente el esquema constitucional.", ref:"CE art. 31.1"},
+      {code:"T-4", topic:"Progresividad", stem:"¿Qué idea resume mejor el principio de progresividad expuesto en el material?", options:["La carga aumenta cuando aumenta la riqueza","Todos pagan el mismo porcentaje siempre","Solo se aplica en impuestos locales","Impide cualquier bonificación"], answer:0, ok:"La progresividad busca una carga proporcionalmente mayor para quien manifiesta mayor capacidad económica.", wrong:"Las demás respuestas desnaturalizan el principio.", ref:"CE art. 31.1"},
+      {code:"T-5", topic:"No confiscatoriedad", stem:"¿Qué límite fija el principio de no confiscatoriedad?", options:["El impuesto no puede vaciar de contenido el patrimonio o forzar un sacrificio confiscatorio","Toda cuota superior al 20% es nula","Nunca puede existir progresividad","Se prohíbe gravar herencias"], answer:0, ok:"Ese es el sentido del límite constitucional en el material.", wrong:"Los demás enunciados convierten el principio en reglas numéricas o prohibiciones inexistentes.", ref:"CE art. 31.1"},
+      {code:"T-6", topic:"Reserva de ley", stem:"¿Qué afirma el material sobre la reserva de ley en materia tributaria?", options:["Los elementos esenciales del tributo deben regularse por ley","La Administración puede crear tributos por circular","El reglamento puede fijar libremente el hecho imponible","La ley solo regula el tipo de gravamen"], answer:0, ok:"Hecho imponible, sujetos, base y tipo son elementos reservados a la ley.", wrong:"Las otras respuestas desconocen el alcance mínimo de la reserva de ley.", ref:"LGT art. 8"},
+      {code:"T-7", topic:"Clasificación tributos", stem:"¿Cuál es la diferencia nuclear entre impuestos, tasas y contribuciones especiales?", options:["Su hecho imponible","Su denominación histórica","El ministerio competente","La comunidad autónoma donde se exigen"], answer:0, ok:"La clasificación gira en torno al hecho imponible de cada categoría.", wrong:"Las otras respuestas son irrelevantes para la clasificación jurídica básica.", ref:"LGT art. 2 y clasificación doctrinal"},
+      {code:"T-8", topic:"Tasas", stem:"En las tasas, el material recuerda el principio de equivalencia, lo que implica que:", options:["Su importe no puede superar el coste real o previsible del servicio","Siempre deben ser gratuitas","Se calculan con el mismo método que el IVA","Solo las pagan las empresas"], answer:0, ok:"Ese es el límite característico de las tasas en el esquema explicado.", wrong:"Las demás respuestas no describen la tasa ni su cuantificación.", ref:"Tasas · principio de equivalencia"},
+      {code:"T-9", topic:"Contribuciones especiales", stem:"¿Qué límite de recaudación menciona el material para las contribuciones especiales?", options:["90% del coste de la inversión","100% del valor catastral","50% del beneficio obtenido","Sin límite"], answer:0, ok:"El material menciona el 90% del coste de la inversión u obra.", wrong:"Las demás cuantías no coinciden con la regla resumida.", ref:"Contribuciones especiales"},
+      {code:"T-10", topic:"Sujetos pasivos", stem:"¿Quién es el contribuyente según el art. 36 LGT explicado en el material?", options:["Quien realiza el hecho imponible y manifiesta la capacidad económica","Quien recauda el impuesto","Siempre el sustituto","El juez competente"], answer:0, ok:"Ese es el concepto de contribuyente utilizado en la síntesis.", wrong:"Las demás respuestas mezclan funciones o sujetos distintos.", ref:"LGT art. 36"},
+      {code:"T-11", topic:"Sustituto del contribuyente", stem:"El sustituto del contribuyente se caracteriza porque:", options:["Se coloca por ley en lugar del contribuyente para cumplir la obligación y puede repetir frente a este","Elige voluntariamente pagar","Nunca puede reclamar lo satisfecho","Solo existe en el IVA"], answer:0, ok:"La nota distintiva es la sustitución legal con acción de regreso o resarcimiento.", wrong:"Las otras respuestas tergiversan su posición jurídica.", ref:"LGT art. 36"},
+      {code:"T-12", topic:"Devengo, liquidación y exigibilidad", stem:"¿Qué secuencia describe correctamente los tres momentos explicados en el material?", options:["Devengo, liquidación, exigibilidad","Exigibilidad, devengo, prescripción","Sanción, recaudación, devolución","Factura, pago, embargo"], answer:0, ok:"Primero nace la obligación con el devengo; luego se cuantifica y finalmente se exige.", wrong:"Las demás secuencias no responden al esquema jurídico tributario.", ref:"LGT · devengo y exigibilidad"},
+      {code:"T-13", topic:"Métodos base", stem:"¿Cuál de los siguientes NO es uno de los métodos de determinación de la base mencionados?", options:["Determinación sentimental","Estimación directa","Estimación objetiva","Estimación indirecta"], answer:0, ok:"Los métodos citados son directa, objetiva e indirecta.", wrong:"La respuesta errónea parece plausible por la estructura, pero carece de soporte legal.", ref:"LGT arts. 50-53"},
+      {code:"T-14", topic:"Recaudación", stem:"Si una liquidación se notifica entre los días 1 y 15 del mes, ¿qué plazo de pago voluntario recoge el material?", options:["Hasta el día 20 del mes posterior","Hasta el día 5 del segundo mes posterior","Hasta el último día del mismo mes","Hasta el día 10 del mismo mes"], answer:0, ok:"Ese es el plazo del art. 62 LGT resumido en el material.", wrong:"La respuesta alternativa del día 5 corresponde a notificaciones de la segunda quincena.", ref:"LGT art. 62"},
+      {code:"T-15", topic:"Recargos ejecutivos", stem:"¿Qué recargo procede antes de la notificación de la providencia de apremio?", options:["Recargo ejecutivo del 5%","Recargo ordinario del 20%","Recargo reducido del 10%","Interés legal del dinero"], answer:0, ok:"Antes de la providencia de apremio opera el recargo ejecutivo del 5%.", wrong:"Los otros recargos corresponden a fases posteriores o no son la figura aplicable.", ref:"LGT art. 28"},
+      {code:"T-16", topic:"Recargos extemporáneos", stem:"Según el material, la presentación extemporánea sin requerimiento genera con carácter general:", options:["1% fijo más 1% por cada mes completo de retraso; a partir de 12 meses, 15% e intereses","Siempre sanción del 50%","Recargo único del 5% cualquiera que sea el retraso","Nada si se paga voluntariamente"], answer:0, ok:"Ese es el régimen resumido del art. 27 LGT.", wrong:"La trampa es mezclarlo con sanciones o con recargos del período ejecutivo.", ref:"LGT art. 27"},
+      {code:"T-17", topic:"Prescripción", stem:"¿Cuál es el plazo general de prescripción que resume el material para los derechos tributarios principales?", options:["4 años","6 meses","1 año","10 años"], answer:0, ok:"El material recuerda el plazo general de 4 años.", wrong:"Las otras respuestas confunden plazo de presentación, suspensión o plazos ajenos.", ref:"LGT · prescripción"},
+      {code:"T-18", topic:"Sanciones", stem:"¿Qué afirmación es correcta sobre las sanciones tributarias según el material?", options:["No forman parte de la deuda tributaria","Son siempre deducibles","Sustituyen a la cuota","Solo existen si hay delito fiscal"], answer:0, ok:"El material subraya expresamente que no forman parte de la deuda tributaria.", wrong:"Las demás respuestas son incompatibles con la estructura legal.", ref:"LGT art. 58"},
+      {code:"T-19", topic:"IVA hecho imponible", stem:"La guía del examen parcial insiste en que el hecho imponible del IVA debe dominarse a través de:", options:["El art. 4 LIVA y su aplicación a supuestos","Solo definiciones doctrinales","La jurisprudencia penal","La Ley de Patrimonio"], answer:0, ok:"El material centra el examen en el art. 4 LIVA y su aplicación práctica.", wrong:"Las demás respuestas se alejan del foco del PDF.", ref:"LIVA art. 4"},
+      {code:"T-20", topic:"IVA no sujeción", stem:"¿Qué artículo destaca la guía para supuestos de no sujeción en el IVA?", options:["Art. 7 LIVA","Art. 90 LIVA","Art. 36 LGT","Art. 20 CE"], answer:0, ok:"La guía remarca expresamente el art. 7 para no sujeción.", wrong:"La trampa es confundirlo con exenciones o con otras materias.", ref:"LIVA art. 7"},
+      {code:"T-21", topic:"IVA exenciones", stem:"¿Qué artículo destaca la guía para estudiar exenciones en el IVA?", options:["Art. 20 LIVA","Art. 78 LIVA","Art. 95 LIVA","Art. 2 LGT"], answer:0, ok:"El art. 20 LIVA aparece como núcleo de exenciones en la guía.", wrong:"Las otras referencias corresponden a base imponible, deducción o concepto de tributo.", ref:"LIVA art. 20"},
+      {code:"T-22", topic:"IVA base imponible", stem:"¿Qué precepto menciona la guía para el estudio de la base imponible del IVA?", options:["Art. 78 LIVA","Art. 91 LIVA","Art. 31 CE","Art. 28 LGT"], answer:0, ok:"La guía dirige expresamente al art. 78 LIVA.", wrong:"Las demás normas se refieren a tipos, principios o recargos.", ref:"LIVA art. 78"},
+      {code:"T-23", topic:"IVA deducción", stem:"¿Qué artículo marca la guía para supuestos en los que no puede deducirse el IVA?", options:["Art. 96 LIVA","Art. 75 LIVA","Art. 4 LIVA","Art. 62 LGT"], answer:0, ok:"La guía señala el art. 96 como clave para la no deducibilidad.", wrong:"Las demás normas tratan devengo, hecho imponible o plazos recaudatorios.", ref:"LIVA art. 96"},
+      {code:"T-24", topic:"Tributación local", stem:"¿Cuál de los siguientes tributos aparece citado en el material como impuesto local?", options:["IBI","IVA","ISD","IRPF"], answer:0, ok:"El IBI figura entre los impuestos locales enumerados.", wrong:"Las demás son figuras estatales o no locales en ese contexto.", ref:"Tributación local · clasificación"},
+      {code:"T-25", topic:"Delito fiscal", stem:"Si la Administración aprecia indicios de delito contra la Hacienda Pública, ¿qué refleja el material?", options:["Debe pasar el tanto de culpa al Ministerio Fiscal y abstenerse de continuar el procedimiento sancionador por los mismos hechos","Debe imponer simultáneamente sanción administrativa y pena","Debe archivar sin más","Debe resolver por arbitraje"], answer:0, ok:"Ese es el esquema básico recogido en la síntesis del PDF.", wrong:"Las demás respuestas ignoran la separación entre vía administrativa sancionadora y vía penal.", ref:"Delito contra la Hacienda Pública"}
+    ];
+
+    facts.forEach((f, idx) => {
+      bank.push(buildQuestion(f.code+"-A","TRIBUTOS_FISCAL",f.topic,"alta",f.stem,f.options,f.answer,f.ok,f.wrong,f.ref));
+      bank.push(buildQuestion(f.code+"-B","TRIBUTOS_FISCAL",f.topic,"alta","Selecciona la opción válida según el apunte: " + f.stem,f.options,f.answer,f.ok,"La trampa conceptual es desplazar la pregunta a otra figura o a un dato no decisivo.",f.ref));
+      bank.push(buildQuestion(f.code+"-C","TRIBUTOS_FISCAL",f.topic,"alta","En clave de examen parcial, ¿qué respuesta debe marcarse? " + f.stem,f.options,f.answer,f.ok,"Las alternativas incorrectas se diseñan para mezclar principios, artículos o categorías cercanas.",f.ref));
+      if(idx < 15){
+        const alt = shuffle(f.options);
+        const correct = f.options[f.answer];
+        bank.push(buildQuestion(f.code+"-D","TRIBUTOS_FISCAL",f.topic,"alta","Identifica el fundamento jurídico correcto en este enunciado: " + f.stem,alt,alt.indexOf(correct),f.ok,"No basta con recordar una palabra suelta; hay que vincularla al artículo o categoría correcta.",f.ref));
+      }
+    });
+
+    bank.push(buildQuestion("T-CALC-1","TRIBUTOS_FISCAL","Recaudación","alta","Una liquidación se notifica el día 12 de abril. Según la regla resumida en los apuntes, ¿hasta cuándo puede pagarse en período voluntario?",["Hasta el 20 de mayo","Hasta el 5 de junio","Hasta el 30 de abril","Hasta el 20 de abril"],0,"Al notificarse entre el 1 y el 15, el pago llega hasta el día 20 del mes posterior.","La opción del día 5 del segundo mes posterior corresponde a notificaciones de la segunda mitad del mes.","LGT art. 62"));
+    bank.push(buildQuestion("T-CALC-2","TRIBUTOS_FISCAL","Recaudación","alta","Una liquidación se notifica el día 20 de abril. ¿Qué plazo de pago voluntario procede conforme al esquema del material?",["Hasta el 5 de junio","Hasta el 20 de mayo","Hasta el 30 de abril","Hasta el 20 de junio"],0,"Al notificarse entre el 16 y el último día del mes, el plazo llega al 5 del segundo mes posterior.","La trampa es aplicar la regla de la primera quincena.","LGT art. 62"));
+    bank.push(buildQuestion("T-CALC-3","TRIBUTOS_FISCAL","Recargos extemporáneos","alta","Si una autoliquidación se presenta 5 meses tarde sin requerimiento previo, ¿qué recargo resume el material?",["6%","5%","10%","15% más intereses"],0,"Se aplica 1% fijo más 1% por cada mes completo de retraso: total 6%.","La trampa es confundirlo con recargos ejecutivos o con el tramo de más de 12 meses.","LGT art. 27"));
+    bank.push(buildQuestion("T-CALC-4","TRIBUTOS_FISCAL","Tributación local","alta","¿Cuál de estas figuras NO pertenece al bloque de impuestos locales citado en el material?",["ISD","IBI","IIVTNU","ICIO"],0,"El ISD no es uno de los impuestos locales enumerados en el apunte.","Las demás sí aparecen como ejemplos de tributación local.","Tributación local · clasificación"));
+    return uniqueById(bank);
+  }
+
+  let BANK = uniqueById([
+    ...generateNicolasBank(),
+    ...generateISDBank(),
+    ...generateTributosBank()
+  ]);
+
+  function expandSubjectToMin(bank, subject, minCount){
+    const prefixes = [
+      "Versión alternativa. ",
+      "Supuesto equivalente. ",
+      "Control de arrastre. ",
+      "Pregunta de repaso fino. ",
+      "Foco en la trampa. ",
+      "Comprobación normativa. "
+    ];
+    let subjectQs = bank.filter(q => q.subject === subject);
+    let idx = 0;
+    while(subjectQs.length < minCount && subjectQs.length > 0){
+      const base = subjectQs[idx % subjectQs.length];
+      const correctText = base.options[base.answer];
+      const opts = shuffle(base.options);
+      const newAnswer = opts.indexOf(correctText);
+      const prefix = prefixes[idx % prefixes.length];
+      const variant = {
+        ...base,
+        id: base.id + "-X" + String(idx+1),
+        stem: prefix + base.stem,
+        options: opts,
+        answer: newAnswer,
+        wrongComment: base.wrongComment + " Revisa la categoría exacta y el artículo citado antes de responder."
+      };
+      bank.push(variant);
+      subjectQs.push(variant);
+      idx++;
+    }
+    return bank;
+  }
+
+  BANK = expandSubjectToMin(BANK, "CASOS_NICOLAS", 110);
+  BANK = expandSubjectToMin(BANK, "APUNTES_ISD", 110);
+  BANK = expandSubjectToMin(BANK, "TRIBUTOS_FISCAL", 110);
+  BANK = uniqueById(BANK);
+
+  const counts = BANK.reduce((acc,q)=>{ acc.total++; acc[q.subject]=(acc[q.subject]||0)+1; return acc; }, {total:0});
+
+  const state = {
+    mode:null,
+    pool:[],
+    index:0,
+    score:0,
+    answered:false,
+    current:null,
+    results:[]
+  };
+
+  const els = {
+    home: document.getElementById("homeView"),
+    exam: document.getElementById("examView"),
+    subjectFilter: document.getElementById("subjectFilter"),
+    modeExam: document.getElementById("modeExam"),
+    modeGuided: document.getElementById("modeGuided"),
+    modeErrors: document.getElementById("modeErrors"),
+    btnHomeTop: document.getElementById("btnHomeTop"),
+    btnExitTop: document.getElementById("btnExitTop"),
+    statTotal: document.getElementById("statTotal"),
+    statErrors: document.getElementById("statErrors"),
+    statNicolas: document.getElementById("statNicolas"),
+    statIsd: document.getElementById("statIsd"),
+    statTributos: document.getElementById("statTributos"),
+    homeChips: document.getElementById("homeChips")
+  };
+
+  function getFilteredBank(subject){
+    if(subject === "MIXTO") return BANK.slice();
+    return BANK.filter(q => q.subject === subject);
+  }
+
+  function pickSessionPool(mode, subject){
+    if(mode === "errors"){
+      const errIds = getErrorsStore();
+      return getFilteredBank(subject).filter(q => errIds.includes(q.id));
+    }
+    const full = getFilteredBank(subject);
+    const size = mode === "exam" ? 50 : 30;
+    return shuffle(full).slice(0, Math.min(size, full.length));
+  }
+
+  function subjectLabel(code){
+    return ({
+      CASOS_NICOLAS: "Casos prácticos Nicolás",
+      APUNTES_ISD: "Apuntes ISD",
+      TRIBUTOS_FISCAL: "Apuntes examen parcial tributos-fiscal"
+    })[code] || code;
+  }
+
+  function modeLabel(code){
+    return ({
+      exam:"Simulacro de test",
+      guided:"Repaso guiado",
+      errors:"Repaso de errores"
+    })[code] || code;
+  }
+
+  function start(mode){
+    const subject = els.subjectFilter.value;
+    const pool = pickSessionPool(mode, subject);
+
+    if(mode === "errors" && pool.length === 0){
+      els.home.classList.add("hidden");
+      els.exam.classList.remove("hidden");
+      els.exam.innerHTML = `
+        <div class="result">
+          <h2>Repaso de errores vacío</h2>
+          <div class="empty">No hay preguntas falladas guardadas para este filtro. Haz primero un simulacro o un repaso guiado y vuelve aquí.</div>
+          <div class="toolbar" style="margin-top:18px">
+            <button class="btn btn-primary" id="goHomeFromEmpty">Volver al menú</button>
+          </div>
+        </div>`;
+      document.getElementById("goHomeFromEmpty").onclick = goHome;
+      return;
+    }
+
+    state.mode = mode;
+    state.pool = pool;
+    state.index = 0;
+    state.score = 0;
+    state.answered = false;
+    state.results = [];
+    updateGlobalStats({sessions:1});
+
+    els.home.classList.add("hidden");
+    els.exam.classList.remove("hidden");
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    const q = state.pool[state.index];
+    state.current = q;
+    state.answered = false;
+
+    const pct = Math.round((state.index / state.pool.length) * 100);
+    const html = `
+      <div class="examhead">
+        <div>
+          <div class="meta">
+            <span class="pill">${modeLabel(state.mode)}</span>
+            <span class="pill">${subjectLabel(q.subject)}</span>
+            <span class="pill">${q.topic}</span>
+            <span class="pill">Dificultad ${q.difficulty}</span>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="pill">Pregunta ${state.index + 1} / ${state.pool.length}</span>
+          <span class="pill">Aciertos ${state.score}</span>
+        </div>
+      </div>
+
+      <div class="progresswrap">
+        <div class="progress"><span style="width:${pct}%"></span></div>
+        <div class="small">${pct}%</div>
+      </div>
+
+      <div class="qbox">
+        <p class="stem">${escapeHtml(q.stem)}</p>
+        <div class="options">
+          ${q.options.map((opt, i) => `<button class="option" data-index="${i}"><strong>${String.fromCharCode(65+i)}.</strong> ${escapeHtml(opt)}</button>`).join("")}
+        </div>
+        <div id="feedbackBox"></div>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn btn-secondary" id="btnMenuInline">Menú</button>
+        <button class="btn btn-ghost" id="btnExitInline">Salir</button>
+      </div>
+    `;
+    els.exam.innerHTML = html;
+
+    els.exam.querySelectorAll(".option").forEach(btn => {
+      btn.addEventListener("click", () => answerQuestion(Number(btn.dataset.index)));
+    });
+
+    document.getElementById("btnMenuInline").onclick = goHome;
+    document.getElementById("btnExitInline").onclick = exitApp;
+  }
+
+  function answerQuestion(selected){
+    if(state.answered) return;
+    state.answered = true;
+
+    const q = state.current;
+    const correct = selected === q.answer;
+    updateGlobalStats({questions:1, correct: correct ? 1 : 0, wrong: correct ? 0 : 1});
+    if(correct){
+      state.score++;
+      removeError(q.id);
+    } else {
+      addError(q.id);
+    }
+
+    state.results.push({id:q.id, correct, subject:q.subject, topic:q.topic});
+
+    const optionNodes = Array.from(els.exam.querySelectorAll(".option"));
+    optionNodes.forEach((node, idx) => {
+      node.disabled = true;
+      if(idx === q.answer) node.classList.add("correct");
+      if(idx === selected && idx !== q.answer) node.classList.add("incorrect");
+    });
+
+    const title = correct ? "Respuesta correcta" : "Respuesta incorrecta";
+    const box = document.getElementById("feedbackBox");
+    box.innerHTML = `
+      <div class="feedback">
+        <h3 style="color:${correct ? 'var(--ok)' : 'var(--bad)'}">${title}</h3>
+        <p><strong>Respuesta válida:</strong> ${escapeHtml(q.options[q.answer])}</p>
+        <p><strong>Explicación técnica:</strong> ${escapeHtml(q.correctComment)}</p>
+        <p><strong>Por qué fallan las otras opciones:</strong> ${escapeHtml(q.wrongComment)}</p>
+        <span class="ref">${escapeHtml(q.reference)}</span>
+        <div class="scorebar">
+          <div class="scorecard"><span class="tag">Aciertos</span><b>${state.score}</b></div>
+          <div class="scorecard"><span class="tag">Errores</span><b>${(state.index + 1) - state.score}</b></div>
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-primary" id="btnNext">${state.index + 1 < state.pool.length ? 'Siguiente' : 'Ver resultado final'}</button>
+          <button class="btn btn-secondary" id="btnGoErrors">Ir a repaso de errores</button>
+          <button class="btn btn-ghost" id="btnBackMenu">Menú</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("btnNext").onclick = nextQuestion;
+    document.getElementById("btnGoErrors").onclick = () => {
+      els.subjectFilter.value = "MIXTO";
+      start("errors");
+    };
+    document.getElementById("btnBackMenu").onclick = goHome;
+  }
+
+  function nextQuestion(){
+    state.index++;
+    if(state.index >= state.pool.length){
+      renderFinal();
+    } else {
+      renderQuestion();
+    }
+  }
+
+  function interpretation(pct){
+    if(pct >= 85) return "Rendimiento muy sólido. Ya estás en nivel examen alto.";
+    if(pct >= 70) return "Buen nivel, pero todavía conviene fijar artículos y trampas finas.";
+    if(pct >= 50) return "Base aceptable, pero necesitas reforzar supuestos y referencias.";
+    return "Necesitas una vuelta intensiva sobre conceptos, artículos y patrones de error.";
+  }
+
+  function renderFinal(){
+    const total = state.pool.length;
+    const correct = state.score;
+    const wrong = total - correct;
+    const pct = total ? Math.round((correct/total)*100) : 0;
+    const bySubject = state.results.reduce((a,r)=>{
+      a[r.subject] = a[r.subject] || {n:0, ok:0};
+      a[r.subject].n++;
+      if(r.correct) a[r.subject].ok++;
+      return a;
+    }, {});
+    const subjectCards = Object.entries(bySubject).map(([k,v]) => {
+      const p = Math.round((v.ok / v.n) * 100);
+      return `<div class="scorecard"><span class="tag">${subjectLabel(k)}</span><b>${p}%</b><div class="small">${v.ok} / ${v.n} correctas</div></div>`;
+    }).join("");
+
+    els.exam.innerHTML = `
+      <div class="result">
+        <h2>Resultado final</h2>
+        <p>${interpretation(pct)}</p>
+        <div class="resultgrid">
+          <div class="scorecard"><span class="tag">Preguntas</span><b>${total}</b></div>
+          <div class="scorecard"><span class="tag">Aciertos</span><b>${correct}</b></div>
+          <div class="scorecard"><span class="tag">Errores</span><b>${wrong}</b></div>
+          <div class="scorecard"><span class="tag">Rendimiento</span><b>${pct}%</b></div>
+        </div>
+        <div class="review-list">
+          ${subjectCards || '<div class="empty">No hay desglose disponible.</div>'}
+        </div>
+        <div class="toolbar" style="margin-top:18px">
+          <button class="btn btn-primary" id="repeatMode">Repetir modo</button>
+          <button class="btn btn-secondary" id="goErrorsEnd">Repaso de errores</button>
+          <button class="btn btn-ghost" id="goMenuEnd">Menú</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("repeatMode").onclick = () => start(state.mode);
+    document.getElementById("goErrorsEnd").onclick = () => {
+      els.subjectFilter.value = "MIXTO";
+      start("errors");
+    };
+    document.getElementById("goMenuEnd").onclick = goHome;
+  }
+
+  function goHome(){
+    state.mode = null;
+    state.pool = [];
+    state.index = 0;
+    state.score = 0;
+    state.results = [];
+    els.exam.classList.add("hidden");
+    els.home.classList.remove("hidden");
+    refreshHomeStats();
+  }
+
+  function exitApp(){
+    goHome();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function escapeHtml(s){
+    return String(s)
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#39;");
+  }
+
+  function refreshHomeStats(){
+    els.statTotal.textContent = counts.total;
+    els.statNicolas.textContent = counts.CASOS_NICOLAS || 0;
+    els.statIsd.textContent = counts.APUNTES_ISD || 0;
+    els.statTributos.textContent = counts.TRIBUTOS_FISCAL || 0;
+    els.statErrors.textContent = getErrorsStore().length;
+    const s = getStatsStore();
+    els.homeChips.innerHTML = [
+      `<span class="chip">Sesiones ${s.sessions}</span>`,
+      `<span class="chip">Preguntas respondidas ${s.questions}</span>`,
+      `<span class="chip">Aciertos ${s.correct}</span>`,
+      `<span class="chip">Errores ${s.wrong}</span>`
+    ].join("");
+  }
+
+  els.modeExam.addEventListener("click", () => start("exam"));
+  els.modeGuided.addEventListener("click", () => start("guided"));
+  els.modeErrors.addEventListener("click", () => start("errors"));
+  els.btnHomeTop.addEventListener("click", goHome);
+  els.btnExitTop.addEventListener("click", exitApp);
+
+  refreshHomeStats();
+})();
+</script>
+</body>
+</html>
